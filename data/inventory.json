@@ -1,0 +1,58 @@
+[
+  {
+    "sku": "TN-KB-K2",
+    "product_name": "Bàn phím cơ Keychron K2 Pro",
+    "category": "Bàn phím cơ",
+    "price": 2190000,
+    "stock_qty": 14,
+    "warehouse": "Kho TP.HCM (Quận 10)"
+  },
+  {
+    "sku": "TN-MS-MX3",
+    "product_name": "Chuột không dây Logitech MX Master 3S",
+    "category": "Chuột máy tính",
+    "price": 2490000,
+    "stock_qty": 9,
+    "warehouse": "Kho TP.HCM (Quận 10)"
+  },
+  {
+    "sku": "TN-HP-WH5",
+    "product_name": "Tai nghe chống ồn Sony WH-1000XM5",
+    "category": "Âm thanh",
+    "price": 7490000,
+    "stock_qty": 0,
+    "warehouse": "Kho Hà Nội (Cầu Giấy)"
+  },
+  {
+    "sku": "TN-MN-U27",
+    "product_name": "Màn hình Dell UltraSharp U2723QE 27 inch 4K",
+    "category": "Màn hình",
+    "price": 13900000,
+    "stock_qty": 4,
+    "warehouse": "Kho TP.HCM (Quận 10)"
+  },
+  {
+    "sku": "TN-LT-M3",
+    "product_name": "Laptop MacBook Air 13 M3 16GB/512GB",
+    "category": "Laptop",
+    "price": 29990000,
+    "stock_qty": 6,
+    "warehouse": "Kho Hà Nội (Cầu Giấy)"
+  },
+  {
+    "sku": "TN-HUB-6IN1",
+    "product_name": "Hub chuyển đổi USB-C Ugreen 6-in-1 4K HDMI",
+    "category": "Phụ kiện",
+    "price": 690000,
+    "stock_qty": 25,
+    "warehouse": "Kho TP.HCM (Quận 10)"
+  },
+  {
+    "sku": "TN-SSD-T7",
+    "product_name": "Ổ cứng di động Samsung T7 Shield 1TB",
+    "category": "Lưu trữ",
+    "price": 2650000,
+    "stock_qty": 2,
+    "warehouse": "Kho Đà Nẵng (Hải Châu)"
+  }
+]

@@ -1,0 +1,120 @@
+[
+  {
+    "order_id": "DH1001",
+    "phone": "0901234567",
+    "customer_name": "Nguyễn Minh Tuấn",
+    "items": [
+      {
+        "sku": "TN-KB-K2",
+        "product_name": "Bàn phím cơ Keychron K2 Pro",
+        "qty": 1,
+        "unit_price": 2190000
+      }
+    ],
+    "status": "Đang giao hàng",
+    "updated_at": "2026-12-13 09:30",
+    "shipping_note": "Shipper đang trên tuyến giao Quận 3, TP.HCM; dự kiến giao trước 17:00 hôm nay."
+  },
+  {
+    "order_id": "DH1002",
+    "phone": "0912345678",
+    "customer_name": "Trần Thị Lan Anh",
+    "items": [
+      {
+        "sku": "TN-MS-MX3",
+        "product_name": "Chuột không dây Logitech MX Master 3S",
+        "qty": 1,
+        "unit_price": 2490000
+      },
+      {
+        "sku": "TN-HUB-6IN1",
+        "product_name": "Hub chuyển đổi USB-C Ugreen 6-in-1 4K HDMI",
+        "qty": 1,
+        "unit_price": 690000
+      }
+    ],
+    "status": "Giao hàng trễ hạn",
+    "updated_at": "2026-12-12 18:15",
+    "shipping_note": "Kiện hàng bị kẹt tại kho trung chuyển Bình Dương do quá tải; CSKH đã ưu tiên điều phối giao trong ngày 14/12."
+  },
+  {
+    "order_id": "DH1003",
+    "phone": "0987654321",
+    "customer_name": "Lê Hoàng Phúc",
+    "items": [
+      {
+        "sku": "TN-LT-M3",
+        "product_name": "Laptop MacBook Air 13 M3 16GB/512GB",
+        "qty": 1,
+        "unit_price": 29990000
+      }
+    ],
+    "status": "Đã giao thành công",
+    "updated_at": "2026-12-10 14:20",
+    "shipping_note": "Khách đã ký nhận tại Cầu Giấy, Hà Nội. Sản phẩm còn trong thời hạn đổi trả 7 ngày."
+  },
+  {
+    "order_id": "DH1004",
+    "phone": "0938112233",
+    "customer_name": "Phạm Quỳnh Như",
+    "items": [
+      {
+        "sku": "TN-MN-U27",
+        "product_name": "Màn hình Dell UltraSharp U2723QE 27 inch 4K",
+        "qty": 1,
+        "unit_price": 13900000
+      }
+    ],
+    "status": "Đang đóng gói",
+    "updated_at": "2026-12-13 11:05",
+    "shipping_note": "Đã xuất kho TP.HCM, đang chờ đơn vị vận chuyển lấy hàng vào ca chiều."
+  },
+  {
+    "order_id": "DH1005",
+    "phone": "0974556677",
+    "customer_name": "Võ Đức Thịnh",
+    "items": [
+      {
+        "sku": "TN-HP-WH5",
+        "product_name": "Tai nghe chống ồn Sony WH-1000XM5",
+        "qty": 1,
+        "unit_price": 7490000
+      }
+    ],
+    "status": "Đang xử lý đổi trả",
+    "updated_at": "2026-12-11 16:40",
+    "shipping_note": "Đã tiếp nhận yêu cầu đổi mới 1-1 do lỗi micro; kỹ thuật viên đang kiểm tra thiết bị."
+  },
+  {
+    "order_id": "DH1006",
+    "phone": "0909887766",
+    "customer_name": "Đặng Bảo Ngọc",
+    "items": [
+      {
+        "sku": "TN-SSD-T7",
+        "product_name": "Ổ cứng di động Samsung T7 Shield 1TB",
+        "qty": 2,
+        "unit_price": 2650000
+      }
+    ],
+    "status": "Đã giao thành công",
+    "updated_at": "2026-12-05 10:10",
+    "shipping_note": "Giao thành công tại Hải Châu, Đà Nẵng. Đã kích hoạt bảo hành điện tử chính hãng."
+  },
+  {
+    "order_id": "DH1007",
+    "phone": "0901234567",
+    "customer_name": "Nguyễn Minh Tuấn",
+    "items": [
+      {
+        "sku": "TN-HUB-6IN1",
+        "product_name": "Hub chuyển đổi USB-C Ugreen 6-in-1 4K HDMI",
+        "qty": 1,
+        "unit_price": 690000
+      }
+    ],
+    "status": "Đã hủy",
+    "updated_at": "2026-12-08 13:00",
+    "shipping_note": "Khách yêu cầu hủy trước khi xuất kho để đặt lại đơn khác."
+  }
+]
