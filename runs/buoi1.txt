@@ -1,0 +1,142 @@
+TECHNOVA STORE — HELPDESK AGENT POC (LAB BUỔI 1)
+Thời gian chạy : 2026-12-15 00:06:36
+Model sử dụng  : Qwen-27B
+Step Budget    : max_steps=5
+
+================================================================================
+MẪU 1: Tình huống 1 — Tra cứu trạng thái đơn hàng (kèm mã đơn & SĐT)
+================================================================================
+Câu hỏi khách hàng: Chào shop, mình muốn kiểm tra trạng thái đơn hàng DH1002 của số điện thoại 0912345678 xem đã giao tới đâu rồi ạ?
+
+1) Phân loại ý định (Pydantic Structured Output):
+   {"intent":"order_status","order_id":"DH1002","phone":"0912345678"}
+
+2) Nhật ký thực thi Agent Loop & Bộ bảo vệ (Step Budget / Loop Guard):
+   [Intent Classifier] intent=order_status, order_id=DH1002, phone=0912345678
+   [Step 1/5] Gọi LLM quyết định hành động...
+   [Step 1/5] Gọi tool lookup_order({"order_id": "DH1002", "phone": "0912345678"}) [signature={"order_id": "DH1002", "phone": "0912345678"}]
+   [Step 1/5] Kết quả lookup_order: {"found": true, "count": 1, "query": {"order_id": "DH1002", "phone": "0912345678"}, "orders": [{"order_id": "DH1002", "phone": "0912345678", "customer_name": "Trần Thị Lan Anh", "items": [{"sku": "TN-MS-MX3", "product_name": "Chuột không dây Logitech MX Master 3S", "qty": 1, "unit_price": 2490000}, {"sku": "TN-HUB-6IN1", "product_name": "Hub chuyển đổi USB-C Ugreen 6-in-1 4K HDMI", "qty": 1, "unit_price": 690000}], "status": "Giao hàng trễ hạn", "updated_at": "2026-12-12 18:15", "shipping_note": "Kiện hàng bị kẹt tại kho trung chuyển Bình Dương do quá tải; CSKH đã ưu tiên điều phối giao trong ngày 14/12."}]}
+   [Step 2/5] Gọi LLM quyết định hành động...
+   [Step 2/5] Agent hoàn tất câu trả lời trực tiếp (không gọi thêm tool).
+   [Summary] stop_reason=completed, steps_used=2/5, loop_detected=False, step_budget_exceeded=False
+
+3) Trạng thái kết thúc:
+   - stop_reason          : completed
+   - steps_used / max     : 2/5
+   - loop_detected        : False
+   - step_budget_exceeded : False
+
+4) Câu trả lời cuối cùng của Helpdesk Agent:
+Chào chị Lan Anh, em đã kiểm tra đơn hàng **DH1002** của chị ạ. Dưới đây là thông tin chi tiết:
+
+📦 **Sản phẩm trong đơn:**
+1. Chuột không dây Logitech MX Master 3S — 1 cái (2.490.000đ)
+2. Hub chuyển đổi USB-C Ugreen 6-in-1 4K HDMI — 1 cái (690.000đ)
+
+🚚 **Trạng thái hiện tại:** Giao hàng trễ hạn
+🕐 **Cập nhật gần nhất:** 12/12/2026 lúc 18:15
+
+📝 **Ghi chú vận chuyển:** Kiện hàng bị kẹt tại kho trung chuyển Bình Dương do quá tải. CSKH đã ưu tiên điều phối giao trong ngày **14/12**.
+
+Em rất xin lỗi vì sự chậm trễ này gây bất tiện cho chị. Đơn hàng của chị đã được ưu tiên xử lý và dự kiến giao trong ngày 14/12. Nếu sau ngày 14/12 chị vẫn chưa nhận được hàng, chị vui lòng liên hệ lại em để được hỗ trợ thêm nhé.
+
+Chị có cần hỗ trợ gì thêm không ạ?
+
+================================================================================
+MẪU 2: Tình huống 2 — Kiểm tra tồn kho nhiều sản phẩm (còn hàng & hết hàng)
+================================================================================
+Câu hỏi khách hàng: Bên cửa hàng còn bàn phím cơ Keychron K2 Pro và tai nghe Sony WH-1000XM5 không, giá bao nhiêu vậy?
+
+1) Phân loại ý định (Pydantic Structured Output):
+   {"intent":"inventory_check","order_id":null,"phone":null}
+
+2) Nhật ký thực thi Agent Loop & Bộ bảo vệ (Step Budget / Loop Guard):
+   [Intent Classifier] intent=inventory_check, order_id=None, phone=None
+   [Step 1/5] Gọi LLM quyết định hành động...
+   [Step 1/5] Gọi tool lookup_inventory({"keyword": "Keychron K2 Pro"}) [signature={"keyword": "keychron k2 pro"}]
+   [Step 1/5] Kết quả lookup_inventory: {"found": true, "count": 1, "keyword": "Keychron K2 Pro", "products": [{"sku": "TN-KB-K2", "product_name": "Bàn phím cơ Keychron K2 Pro", "category": "Bàn phím cơ", "price": 2190000, "stock_qty": 14, "warehouse": "Kho TP.HCM (Quận 10)", "in_stock": true}]}
+   [Step 1/5] Gọi tool lookup_inventory({"keyword": "Sony WH-1000XM5"}) [signature={"keyword": "sony wh-1000xm5"}]
+   [Step 1/5] Kết quả lookup_inventory: {"found": true, "count": 1, "keyword": "Sony WH-1000XM5", "products": [{"sku": "TN-HP-WH5", "product_name": "Tai nghe chống ồn Sony WH-1000XM5", "category": "Âm thanh", "price": 7490000, "stock_qty": 0, "warehouse": "Kho Hà Nội (Cầu Giấy)", "in_stock": false}]}
+   [Step 2/5] Gọi LLM quyết định hành động...
+   [Step 2/5] Agent hoàn tất câu trả lời trực tiếp (không gọi thêm tool).
+   [Summary] stop_reason=completed, steps_used=2/5, loop_detected=False, step_budget_exceeded=False
+
+3) Trạng thái kết thúc:
+   - stop_reason          : completed
+   - steps_used / max     : 2/5
+   - loop_detected        : False
+   - step_budget_exceeded : False
+
+4) Câu trả lời cuối cùng của Helpdesk Agent:
+Chào bạn, cảm ơn bạn đã quan tâm đến sản phẩm của TechNova Store! Dưới đây là thông tin tồn kho và giá bán mới nhất:
+
+**1. Bàn phím cơ Keychron K2 Pro** ✅
+- **Giá bán:** 2.190.000 VNĐ
+- **Tình trạng:** Còn hàng (14 chiếc)
+- **Kho hàng:** Kho TP.HCM (Quận 10)
+
+**2. Tai nghe chống ồn Sony WH-1000XM5** ❌
+- **Giá bán:** 7.490.000 VNĐ
+- **Tình trạng:** Hết hàng
+- **Kho hàng:** Kho Hà Nội (Cầu Giấy)
+
+---
+
+📌 **Lưu ý:**
+- Đơn hàng từ **1.000.000 VNĐ** được **miễn phí vận chuyển**.
+- Giao nội thành TP.HCM & Hà Nội trong **24–48 giờ**, toàn quốc **2–5 ngày làm việc**.
+- Hỗ trợ **đổi/trả trong 7 ngày** nếu còn nguyên tem/hộp hoặc lỗi kỹ thuật từ nhà sản xuất.
+
+Bạn có muốn đặt mua bàn phím Keychron K2 Pro không ạ? Hoặc nếu bạn quan tâm đến mẫu tai nghe khác, mình có thể gợi ý thêm cho bạn nhé! 😊
+
+================================================================================
+MẪU 3: Tình huống 3 — Câu hỏi phức hợp (tra cứu đơn theo SĐT + kiểm tra tồn kho)
+================================================================================
+Câu hỏi khách hàng: SĐT 0901234567 của mình có những đơn hàng nào vậy shop, và cho mình hỏi thêm màn hình Dell UltraSharp U2723QE hiện còn hàng không?
+
+1) Phân loại ý định (Pydantic Structured Output):
+   {"intent":"order_status","order_id":null,"phone":"0901234567"}
+
+2) Nhật ký thực thi Agent Loop & Bộ bảo vệ (Step Budget / Loop Guard):
+   [Intent Classifier] intent=order_status, order_id=None, phone=0901234567
+   [Step 1/5] Gọi LLM quyết định hành động...
+   [Step 1/5] Gọi tool lookup_order({"phone": "0901234567"}) [signature={"phone": "0901234567"}]
+   [Step 1/5] Kết quả lookup_order: {"found": true, "count": 2, "query": {"order_id": null, "phone": "0901234567"}, "orders": [{"order_id": "DH1001", "phone": "0901234567", "customer_name": "Nguyễn Minh Tuấn", "items": [{"sku": "TN-KB-K2", "product_name": "Bàn phím cơ Keychron K2 Pro", "qty": 1, "unit_price": 2190000}], "status": "Đang giao hàng", "updated_at": "2026-12-13 09:30", "shipping_note": "Shipper đang trên tuyến giao Quận 3, TP.HCM; dự kiến giao trước 17:00 hôm nay."}, {"order_id": "DH1007", "phone": "0901234567", "customer_name": "Nguyễn Minh Tuấn", "items": [{"sku": "TN-HUB-6IN1", "product_name": "Hub chuyển đổi USB-C Ugreen 6-in-1 4K HDMI", "qty": 1, "unit_price": 690000}], "status": "Đã hủy", "updated_at": "2026-12-08 13:00", "shipping_note": "Khách yêu cầu hủy trước khi xuất kho để đặt lại đơn khác."}]}
+   [Step 1/5] Gọi tool lookup_inventory({"keyword": "Dell UltraSharp U2723QE"}) [signature={"keyword": "dell ultrasharp u2723qe"}]
+   [Step 1/5] Kết quả lookup_inventory: {"found": true, "count": 1, "keyword": "Dell UltraSharp U2723QE", "products": [{"sku": "TN-MN-U27", "product_name": "Màn hình Dell UltraSharp U2723QE 27 inch 4K", "category": "Màn hình", "price": 13900000, "stock_qty": 4, "warehouse": "Kho TP.HCM (Quận 10)", "in_stock": true}]}
+   [Step 2/5] Gọi LLM quyết định hành động...
+   [Step 2/5] Agent hoàn tất câu trả lời trực tiếp (không gọi thêm tool).
+   [Summary] stop_reason=completed, steps_used=2/5, loop_detected=False, step_budget_exceeded=False
+
+3) Trạng thái kết thúc:
+   - stop_reason          : completed
+   - steps_used / max     : 2/5
+   - loop_detected        : False
+   - step_budget_exceeded : False
+
+4) Câu trả lời cuối cùng của Helpdesk Agent:
+Chào anh/chị Nguyễn Minh Tuấn,
+
+Dưới đây là thông tin anh/chị cần:
+
+**1. Đơn hàng của SĐT 0901234567 (tổng cộng 2 đơn):**
+
+📦 **Đơn DH1001** — Trạng thái: **Đang giao hàng**
+- Sản phẩm: Bàn phím cơ Keychron K2 Pro (1 cái) — 2.190.000 VNĐ
+- Cập nhật gần nhất: 13/12/2026 09:30
+- Ghi chú vận chuyển: Shipper đang trên tuyến giao Quận 3, TP.HCM; dự kiến giao trước 17:00 hôm nay.
+
+❌ **Đơn DH1007** — Trạng thái: **Đã hủy**
+- Sản phẩm: Hub chuyển đổi USB-C Ugreen 6-in-1 4K HDMI (1 cái) — 690.000 VNĐ
+- Cập nhật gần nhất: 08/12/2026 13:00
+- Ghi chú: Khách yêu cầu hủy trước khi xuất kho để đặt lại đơn khác.
+
+**2. Tồn kho Màn hình Dell UltraSharp U2723QE:**
+
+✅ **Còn hàng**
+- Tên sản phẩm: Màn hình Dell UltraSharp U2723QE 27 inch 4K
+- Giá bán: **13.900.000 VNĐ**
+- Số lượng còn lại: **4 chiếc**
+- Kho hàng: Kho TP.HCM (Quận 10)
+
+Anh/chị có muốn đặt mua màn hình này không ạ? Nếu cần hỗ trợ thêm, mình luôn sẵn sàng phục vụ! 🙏
